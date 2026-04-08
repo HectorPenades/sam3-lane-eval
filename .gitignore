@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Results and cache
+results/
+cache_sam3/
+cache/
+
+# HuggingFace model cache
+.cache/
+
+# Conda / pip environments
+*.egg
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Large binary files (pre-trained models in legacy folder are tracked explicitly)
+*.pth
+*.pt
+*.bin
+plan.md

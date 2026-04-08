@@ -1,0 +1,44 @@
+# SAM3 Lane Evaluation Pipeline - Configuration
+# All parameters can be overridden via CLI arguments
+
+# --- Model ---
+text_prompt: "marker defining driving lane limits" #marker defining driving lane limits  # Text prompt sent to SAM3. Try also:
+                                   # "road lane", "white lane line", "dashed road marking"
+score_threshold: 0.5               # Minimum SAM3 confidence score to keep a mask
+mask_threshold: 0.5                # Binarization threshold for SAM3 mask logits
+
+# --- Dataset ---
+data_root: "/media/hector/Hector/ACFR/Dataset/CULane_cropped_left"
+split: "test"                      # "train" | "test"
+start_frame: 0                     # Skip the first N frames globally (0 = start from beginning)
+max_sequences: null            # null = all sequences; set to small int for quick tests
+max_frames_per_sequence: null      # null = all frames in sequence
+
+# --- Evaluation ---
+iou_thresholds: [0.3, 0.5]        # IoU thresholds for TP/FP/FN decision
+line_width_px: 30                  # GT polyline render thickness (CULane standard = 30px)
+
+# --- Fragment merging ---
+min_mask_area: 500                # Minimum pixel area to keep a SAM3 mask (aligned with legacy)
+elongation_ratio_min: 5.0          # PCA eigenvalue ratio (línea fina >> 5; blob cuadrado ≈ 1)
+fragment_angle_tolerance_deg: 20.0 # Max angle difference to group two fragments
+collinearity_dist_px: 80.0         # Max distance from centroid to group's fitted line
+max_predicted_lanes: 5             # Cap on number of merged groups (0 = no cap)
+dedup_iou_threshold: 0.5           # Fuse two post-merge masks if IoU >= this (0 = disabled)
+
+# --- Pipeline ---
+mode: "image"                      # "image" | "video" | "both"  — v1: image mode only
+device: "cuda"                     # "cuda" | "cpu"
+output_dir: "./results"
+visualize: true                   # Save overlay images (pred mask + GT line)
+vis_max_images: 10200                # Max visualization images to save (avoids disk flood)
+
+# --- Video mode ---
+video_chunk_size: 30               # Frames per chunk for video mode (memory management)
+video_chunk_overlap: 5             # Overlap between chunks for track ID stitching
+
+# --- Output ---
+save_per_image_results: true
+                # Directory to save/load raw SAM3 masks (.npz per frame). null = disabled.
+# config.yaml
+cache_dir: "./cache_sam3"
